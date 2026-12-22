@@ -1,0 +1,3 @@
+rustc not found in PATH
+cargo not found in PATH
+Rust adapter authored; build and execution NOT PERFORMED.

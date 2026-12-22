@@ -1,0 +1,272 @@
+[
+  {
+    "id": "IMT-017",
+    "input": "readme.\u0646\u0635",
+    "expected": {
+      "status": "arabic_valid",
+      "name": "readme",
+      "ext": "\u0646\u0635",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646\u0635",
+      "normalized_ext": "\u0646\u0635",
+      "separator_scalar_index": 6,
+      "reason": "ok",
+      "mime": "text/plain",
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-018",
+    "input": "\ud83d\ude00.\u0646\u0635",
+    "expected": {
+      "status": "arabic_valid",
+      "name": "\ud83d\ude00",
+      "ext": "\u0646\u0635",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646\u0635",
+      "normalized_ext": "\u0646\u0635",
+      "separator_scalar_index": 1,
+      "reason": "ok",
+      "mime": "text/plain",
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-019",
+    "input": ".\u0645\u062e\u0641\u064a.\u0646\u0635",
+    "expected": {
+      "status": "arabic_valid",
+      "name": ".\u0645\u062e\u0641\u064a",
+      "ext": "\u0646\u0635",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646\u0635",
+      "normalized_ext": "\u0646\u0635",
+      "separator_scalar_index": 5,
+      "reason": "ok",
+      "mime": "text/plain",
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-020",
+    "input": "\u0645\u0644\u0641..\u0646\u0635",
+    "expected": {
+      "status": "arabic_valid",
+      "name": "\u0645\u0644\u0641.",
+      "ext": "\u0646\u0635",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646\u0635",
+      "normalized_ext": "\u0646\u0635",
+      "separator_scalar_index": 4,
+      "reason": "ok",
+      "mime": "text/plain",
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-051",
+    "input": "\u0645\u0644\u0641.\u0646\u0635\u200d",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646\u0635\u200d",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "\u0646\u0635\u200d",
+      "separator_scalar_index": 3,
+      "reason": "disallowed_follower",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-052",
+    "input": "\u0645\u0644\u0641.\u0646\u0635\u200c",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646\u0635\u200c",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "\u0646\u0635\u200c",
+      "separator_scalar_index": 3,
+      "reason": "disallowed_follower",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-090",
+    "input": "\u0645\u0644\u0641\u061c.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-091",
+    "input": "\u0645\u0644\u0641\u200e.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-092",
+    "input": "\u0645\u0644\u0641\u200f.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-095",
+    "input": "\u0645\u0644\u0641\u202a.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-096",
+    "input": "\u0645\u0644\u0641\u202e.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-097",
+    "input": "\u0645\u0644\u0641\u2066.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-098",
+    "input": "\u0645\u0644\u0641\u2067.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-099",
+    "input": "\u0645\u0644\u0641\u2068.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  },
+  {
+    "id": "IMT-100",
+    "input": "\u0645\u0644\u0641\u2069.\u0646\u0635",
+    "expected": {
+      "status": "invalid_input",
+      "name": null,
+      "ext": null,
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": null,
+      "separator_scalar_index": null,
+      "reason": "bidi_control",
+      "mime": null,
+      "render_ltr_has_rlm": null,
+      "render_rtl_has_rlm": null,
+      "stored_has_rlm": null
+    }
+  }
+]

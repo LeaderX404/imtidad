@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IMTIDAD-0001 conformance case set v1",
+  "type": "array", "minItems": 1,
+  "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["id","input","expected"],
+    "properties": {
+      "id": {"type":"string","pattern":"^IMT-[0-9]{3}$"},
+      "input": {"type":"string"},
+      "expected": {
+        "type":"object","additionalProperties":false,
+        "required":["status","name","ext","is_arabic","canonical_suffix","normalized_ext","separator_scalar_index","reason","mime","render_ltr_has_rlm","render_rtl_has_rlm","stored_has_rlm"],
+        "properties":{
+          "status":{"enum":["arabic_valid","outside_profile","no_extension","invalid_input"]},
+          "name":{"type":["string","null"]}, "ext":{"type":["string","null"]},
+          "is_arabic":{"type":"boolean"}, "canonical_suffix":{"type":["string","null"]},
+          "normalized_ext":{"type":["string","null"]},
+          "separator_scalar_index":{"type":["integer","null"],"minimum":1},
+          "reason":{"enum":["ok","no_eligible_dot","empty_extension","length_after_nfc","first_not_arabic_letter","disallowed_follower","path_separator","bidi_control","forbidden_scalar"]},
+          "mime":{"type":["string","null"]},
+          "render_ltr_has_rlm":{"type":["boolean","null"]},"render_rtl_has_rlm":{"type":["boolean","null"]},"stored_has_rlm":{"type":["boolean","null"]}
+        }
+      }
+    }
+  }
+}

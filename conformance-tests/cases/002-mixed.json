@@ -1,0 +1,218 @@
+[
+  {
+    "id": "IMT-021",
+    "input": "\u0645\u0644\u0641.\u0646\u0635\u06f9",
+    "expected": {
+      "status": "arabic_valid",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646\u0635\u06f9",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646\u0635\u06f9",
+      "normalized_ext": "\u0646\u0635\u06f9",
+      "separator_scalar_index": 3,
+      "reason": "ok",
+      "mime": null,
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-022",
+    "input": "\u0645\u0644\u0641.\u0646\u0635\u0669",
+    "expected": {
+      "status": "arabic_valid",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646\u0635\u0669",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646\u0635\u0669",
+      "normalized_ext": "\u0646\u0635\u0669",
+      "separator_scalar_index": 3,
+      "reason": "ok",
+      "mime": null,
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-023",
+    "input": "\u0645\u0644\u0641.\u0646_-",
+    "expected": {
+      "status": "arabic_valid",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646_-",
+      "is_arabic": true,
+      "canonical_suffix": "\u0646_-",
+      "normalized_ext": "\u0646_-",
+      "separator_scalar_index": 3,
+      "reason": "ok",
+      "mime": null,
+      "render_ltr_has_rlm": true,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-041",
+    "input": "\u0645\u0644\u0641.txt",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "txt",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "txt",
+      "separator_scalar_index": 3,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-042",
+    "input": "\u0645\u0644\u0641.\u0646\u0635.txt",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641.\u0646\u0635",
+      "ext": "txt",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "txt",
+      "separator_scalar_index": 6,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-043",
+    "input": "\u0645\u0644\u0641.\u0661\u0646\u0635",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0661\u0646\u0635",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "\u0661\u0646\u0635",
+      "separator_scalar_index": 3,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-044",
+    "input": "\u0645\u0644\u0641.1\u0646\u0635",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "1\u0646\u0635",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "1\u0646\u0635",
+      "separator_scalar_index": 3,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-045",
+    "input": "\u0645\u0644\u0641.\u0646\u0635abc",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646\u0635abc",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "\u0646\u0635abc",
+      "separator_scalar_index": 3,
+      "reason": "disallowed_follower",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-049",
+    "input": "\u0645\u0644\u0641._\u0646\u0635",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "_\u0646\u0635",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "_\u0646\u0635",
+      "separator_scalar_index": 3,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-050",
+    "input": "\u0645\u0644\u0641.-\u0646\u0635",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "-\u0646\u0635",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "-\u0646\u0635",
+      "separator_scalar_index": 3,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-054",
+    "input": "\u0645\u0644\u0641.\u0646\u0635\u066b",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u0646\u0635\u066b",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "\u0646\u0635\u066b",
+      "separator_scalar_index": 3,
+      "reason": "disallowed_follower",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  },
+  {
+    "id": "IMT-065",
+    "input": "\u0645\u0644\u0641.\u05e0\u0635",
+    "expected": {
+      "status": "outside_profile",
+      "name": "\u0645\u0644\u0641",
+      "ext": "\u05e0\u0635",
+      "is_arabic": false,
+      "canonical_suffix": null,
+      "normalized_ext": "\u05e0\u0635",
+      "separator_scalar_index": 3,
+      "reason": "first_not_arabic_letter",
+      "mime": null,
+      "render_ltr_has_rlm": false,
+      "render_rtl_has_rlm": false,
+      "stored_has_rlm": false
+    }
+  }
+]

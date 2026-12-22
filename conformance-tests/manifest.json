@@ -1,0 +1,14 @@
+{
+  "suite_version": 1,
+  "spec_commit": "d551ba415304ff75bbabc0deae06a88f5bd4eae3979cc0bf75832f0e2dd79144",
+  "legacy_vectors_sha256": "46aebbf6ea2c43ecd6991becb4594e8c59157434977c83eb21e86bf7495ef63e",
+  "case_files": {
+    "001-basic-arabic.json": "12ee022c4a790ae0738092318b8cd59f3c0c8d4b16707a9463968c47a4cceb21",
+    "002-mixed.json": "b97ed172b8be03c60621f08f931fd256a9497541abf9db80acad77bd05183f4d",
+    "003-normalization.json": "17488dae5ee29d8d2fe6597faec9112f044308a88752273ed49ffcb7e65c5af4",
+    "004-bidi-render.json": "6673757e7eb4daea2092e2ec493a5c0bcab53878a381919d768adc6c905bd6f2",
+    "005-edge-cases.json": "8c3f9e4a8f4ae34b17b1de655f207a2a8477cdde072326004c786b650fb97d69",
+    "006-adversarial.json": "f7faa099ef5c17e7dfdf8de5f60d1a0bbeb76bcbe8b55c8c9fa628aeb8ea968f"
+  },
+  "mime_fixture_sha256": "2c86ef0131277f1fead1535a38f7badde240340e68b49c4b79aab27aed67a788"
+}
