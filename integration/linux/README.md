@@ -40,3 +40,6 @@ The first free Ubuntu 24.04 run (51102409697) installed Nautilus 46.4 and Mousep
 
 ## GUI attempt 2
 Run 51103120225 reached real Nautilus and logged `column provider requested` and `display attribute set`; AT-SPI could not locate the app. GTK4 documents `GTK_A11Y=atspi`; the third try explicitly sets that backend and captures synthetic-session screenshots for review. No GUI open or rename was counted in attempts 1–2.
+
+## GUI attempt 3
+Run 51103781733 proved the actual Nautilus 46.4 column and exact isolated text through AT-SPI and a captured screenshot reviewed visually. It did not open Mousepad; the initial locator returned the table row rather than the native name cell. The next harness selects the actual label/cell and records click coordinates; no open/rename result is assumed.

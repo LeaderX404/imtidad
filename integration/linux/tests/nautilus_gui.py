@@ -38,13 +38,20 @@ def names(n):
 def apps(needle):
     return [a for a in pyatspi.Registry.getDesktop(0) if a and (needle in a.name.lower() or (needle=='nautilus' and a.name.lower()=='files'))]
 def locate(app,expected):
+    candidates=[]
     for a in apps(app):
         for n in walk(a):
             if expected in names(n):
                 try:
                     r=n.queryComponent().getExtents(pyatspi.DESKTOP_COORDS)
-                    if r.width>0 and r.height>0 and r.x>=0 and r.y>=0:return (r.x+r.width//2,r.y+r.height//2,n.getRoleName())
+                    role=n.getRoleName()
+                    if r.width>0 and r.height>0 and r.x>=0 and r.y>=0 and role in ('label','table cell'):
+                        # Actual name cell, not its entire table row; label text is left-aligned in this explicit LTR lab.
+                        candidates.append((0 if role=='label' else 1, r.x+min(14,r.width//2),r.y+r.height//2,role))
                 except Exception:pass
+    if candidates:
+        _,x,y,role=min(candidates)
+        return x,y,role
 
 def snap(filename):subprocess.run(['import','-window','root',str(out/filename)],check=True)
 
@@ -69,9 +76,11 @@ try:
     report['nautilus_window_observed']=bool(wait(lambda:apps('nautilus'),'Nautilus accessibility application',timeout=30))
     col=wait(lambda:locate('nautilus',display_basename(raw)), 'display-only Imtidad column',timeout=35)
     original=wait(lambda:locate('nautilus',raw),'original filename cell')
-    report['column_accessible_exact']=True;report['column_role']=col[2];report['native_name_role']=original[2]
+    report['column_accessible_exact']=True;report['column_role']=col[2];report['native_name_role']=original[2];report['native_click_xy']=original[:2]
     record_tree();snap('nautilus-before.png')
     click(original,2)
+    time.sleep(1)
+    report['windows_after_double_click']=cmd('xdotool','search','--onlyvisible','--name','.*').splitlines()
     editor=wait(lambda:window('ملف.نص'),'editor window title containing filename')
     wait(lambda:any(content.strip() in t for a in apps('mousepad') for n in walk(a) for t in names(n) if isinstance(t,str)),'Mousepad actual fixture content')
     report['double_click_mousepad_content']=True;snap('mousepad-open.png')
@@ -80,7 +89,7 @@ try:
     cmd('xdotool','key','F2');time.sleep(1)
     # Paste the logical name, never the display-marked value.
     subprocess.run(['xclip','-selection','clipboard'],input=new,text=True,check=True)
-    cmd('xdotool','key','ctrl+a','ctrl+v','Return')
+    cmd('xdotool','key','ctrl+a','ctrl+v');time.sleep(.4);cmd('xdotool','key','Return')
     wait(lambda:(files/new).is_file() and not (files/raw).exists(),'native GUI rename')
     assert (files/new).read_text()==content and os.fsencode(new).hex()=='d988d8abd98ad982d8a92ed986d8b5'
     report['gui_rename_exact']=True;report['stored_bytes']=os.fsencode(new).hex()
