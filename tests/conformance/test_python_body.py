@@ -106,19 +106,13 @@ class InterfaceTests(unittest.TestCase):
             with self.subTest(ext=ext):
                 self.assertEqual(imtidad.validate(ext),(ok,reason))
 
-    def test_provisional_mime_hints(self):
-        expected = {
-            "نص":"text/plain","مستند":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "صورة":"image/png","جدول":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "عرض":"application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "صوت":"audio/mpeg","فيديو":"video/mp4","أرشيف":"application/zip",
-            "شيفرة":"text/javascript","نمط":"text/css","فقرة":"text/markdown",
-        }
-        for key, value in expected.items():
-            self.assertEqual(imtidad.mime_of(key),value)
-        for key in ["ترجمة","نص_1","txt","نصabc","نص\u200f",None]:
-            self.assertIsNone(imtidad.mime_of(key))
-        self.assertEqual(imtidad.mime_of("أرشيف"),"application/zip")
+    def test_mime_requires_trust_without_fallback(self):
+        from unittest.mock import patch
+        from reference.registry import RegistrySignatureError
+        with patch.dict("os.environ", {}, clear=True):
+            for key in ("نص", "فقرة", "نص_1", "ترجمة", "txt"):
+                with self.assertRaises(RegistrySignatureError):
+                    imtidad.mime_of(key)
 
     def test_type_errors(self):
         for fn in [imtidad.parse,imtidad.normalize]:
