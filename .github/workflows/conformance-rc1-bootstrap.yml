@@ -1,0 +1,122 @@
+# One-shot, branch-only staging workflow; not production release automation.
+name: Imtidad Rust conformance RC1
+on:
+  push:
+    branches: [work/conformance-rc1]
+    paths:
+      - '.github/workflows/conformance-rc1-bootstrap.yml'
+permissions:
+  contents: read
+concurrency:
+  group: imtidad-conformance-rc1
+  cancel-in-progress: false
+jobs:
+  rust:
+    if: github.repository == 'LeaderX404/imtidad' && github.ref == 'refs/heads/work/conformance-rc1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      report: ${{ steps.test.outputs.report }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify exact private-to-review corpus bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 --decode conformance-tests/rc1-bootstrap.zip.b64 > "$RUNNER_TEMP/imtidad.zip"
+          printf '%s  %s\n' 3a66e2aed0dcb90f270152e5254a5c7015f2c982575d5c6d970e7b8ffb90f6e4 "$RUNNER_TEMP/imtidad.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/imtidad.zip" -d "$RUNNER_TEMP/imtidad-suite"
+          cd "$RUNNER_TEMP/imtidad-suite/conformance-tests"
+          printf '%s  manifest.json\n' 7659e3230e3caef5e44f903f558e0003c1e48ece71dece43d3453a15a9fff43c | sha256sum -c -
+      - name: Acquire pinned official ICU 78.1 Linux binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 180 'https://github.com/unicode-org/icu/releases/download/release-78.1/icu4c-78.1-Fedora_Linux40-x64.tgz' -o "$RUNNER_TEMP/icu78.tgz"
+          printf '%s  %s\n' 92931fe41c13e0ad05656f4b5d661dd1b1c85d4e206303f299594f50f03c80db "$RUNNER_TEMP/icu78.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/icu78" "$RUNNER_TEMP/icu78-link"
+          tar xzf "$RUNNER_TEMP/icu78.tgz" -C "$RUNNER_TEMP/icu78"
+          lib="$(find "$RUNNER_TEMP/icu78" -name 'libicuuc.so.78' -print -quit)"
+          test -n "$lib" && test -e "$lib"
+          libdir="$(dirname "$lib")"
+          ln -s "$lib" "$RUNNER_TEMP/icu78-link/libicuuc.so"
+          printf 'ICU78_LIBDIR=%s\n' "$libdir" >> "$GITHUB_ENV"
+      - name: Compile Rust adapter and run unchanged 120-case suite
+        id: test
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/imtidad-suite/conformance-tests"
+          export LD_LIBRARY_PATH="$ICU78_LIBDIR:${LD_LIBRARY_PATH:-}"
+          rustc --version --verbose
+          rustc --edition=2021 -D warnings -L "native=$RUNNER_TEMP/icu78-link" adapters/independent.rs -o "$RUNNER_TEMP/imtidad-rust-test"
+          python3 runner.py --name rust --json-out "$RUNNER_TEMP/rust.json" -- "$RUNNER_TEMP/imtidad-rust-test"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'rust.json'
+          d=json.loads(p.read_text())
+          assert d['total']==d['passed']==120 and d['failed']==0 and not d['failures']
+          assert d['legacy_passed']==100 and d['supplemental_passed']==20
+          assert sum(d['checks'].values())==1992
+          assert d['manifest_sha256']=='7659e3230e3caef5e44f903f558e0003c1e48ece71dece43d3453a15a9fff43c'
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f: f.write('report='+json.dumps(d,separators=(',',':'))+'\n')
+          PY
+  publish_verified_review_tree:
+    needs: rust
+    if: github.repository == 'LeaderX404/imtidad' && github.ref == 'refs/heads/work/conformance-rc1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Materialize reviewed files in one GitHub-signed staging commit
+        shell: bash
+        env:
+          RUST_REPORT: ${{ needs.rust.outputs.report }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # This job runs no code from the archive. It only copies pinned bytes.
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, urllib.request, zipfile
+          assert os.environ['GITHUB_REPOSITORY']=='LeaderX404/imtidad'
+          assert os.environ['GITHUB_REF']=='refs/heads/work/conformance-rc1'
+          arc=base64.b64decode(pathlib.Path('conformance-tests/rc1-bootstrap.zip.b64').read_bytes())
+          assert hashlib.sha256(arc).hexdigest()=='3a66e2aed0dcb90f270152e5254a5c7015f2c982575d5c6d970e7b8ffb90f6e4'
+          with zipfile.ZipFile(io.BytesIO(arc)) as z:
+              files={i.filename:z.read(i) for i in z.infolist() if not i.is_dir()}
+          assert len(files)==26
+          assert all(pathlib.PurePosixPath(p).parts[0]=='conformance-tests' and '..' not in pathlib.PurePosixPath(p).parts for p in files)
+          assert all(not p.endswith('registry.json') and '.sig' not in p for p in files)
+          d=json.loads(os.environ['RUST_REPORT'])
+          assert d['total']==d['passed']==120 and d['failed']==0 and d['legacy_passed']==100 and d['supplemental_passed']==20
+          assert sum(d['checks'].values())==1992 and not d['failures']
+          assert d['manifest_sha256']=='7659e3230e3caef5e44f903f558e0003c1e48ece71dece43d3453a15a9fff43c'
+          evidence={**d,'run_id':os.environ['GITHUB_RUN_ID'],'workflow_commit':os.environ['GITHUB_SHA'],'icu_asset_sha256':'92931fe41c13e0ad05656f4b5d661dd1b1c85d4e206303f299594f50f03c80db'}
+          files['conformance-tests/evidence/rust.json']=(json.dumps(evidence,ensure_ascii=True,indent=2)+'\n').encode()
+          # Keep the earlier report and blocked log as historical evidence, append the new measurement.
+          url='https://github.com/LeaderX404/imtidad/actions/runs/'+os.environ['GITHUB_RUN_ID']
+          followup='\n## Follow-up — Rust measured\n\nRust 120/120 (100 original + 20 supplemental), 1,992 field assertions, PASS. Independent language implementations: 3/3 for the unchanged RC1 corpus. CI: '+url+'\n\nCON-001 is satisfied for RC1. The earlier 2/3 status above is historical. Visual display, production registry signatures, formal spec freeze and signed-publication verification remain separate.\n'
+          files['conformance-tests/report.md']+=followup.encode()
+          additions=[{'path':p,'contents':base64.b64encode(v).decode()} for p,v in sorted(files.items())]
+          inp={'branch':{'repositoryNameWithOwner':'LeaderX404/imtidad','branchName':'work/conformance-rc1'},
+               'expectedHeadOid':os.environ['GITHUB_SHA'],
+               'message':{'headline':'Materialize independent conformance suite after Rust 120/120'},
+               'fileChanges':{'additions':additions,'deletions':[{'path':'conformance-tests/rc1-bootstrap.zip.b64'}]}}
+          query='mutation($input:CreateCommitOnBranchInput!){createCommitOnBranch(input:$input){commit{oid signature{isValid state}}}}'
+          data=json.dumps({'query':query,'variables':{'input':inp}}).encode()
+          req=urllib.request.Request('https://api.github.com/graphql',data=data,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','User-Agent':'Imtidad-RC1-reviewed-publication'})
+          with urllib.request.urlopen(req,timeout=45) as resp: result=json.load(resp)
+          if result.get('errors'): raise RuntimeError(str(result['errors']))
+          commit=result['data']['createCommitOnBranch']['commit']
+          print(json.dumps(commit))
+          assert commit['signature'] and commit['signature']['isValid'], 'commit not verified; do not merge'
+          PY
