@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TEST ONLY: install exclusively in a temporary XDG_DATA_HOME. Not a signed registry. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/plain">
+    <glob pattern="?*.نص" case-sensitive="true" weight="50"/>
+  </mime-type>
+</mime-info>

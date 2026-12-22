@@ -1,0 +1,10 @@
+test_hazardous_final_extension_visible (__main__.DisplayTest.test_hazardous_final_extension_visible) ... ok
+test_invalid_basename (__main__.DisplayTest.test_invalid_basename) ... ok
+test_lossless_safe_names (__main__.DisplayTest.test_lossless_safe_names) ... ok
+test_pilot (__main__.DisplayTest.test_pilot) ... ok
+test_raw_controls_are_visible (__main__.DisplayTest.test_raw_controls_are_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

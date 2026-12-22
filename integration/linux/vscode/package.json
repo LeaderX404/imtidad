@@ -1,0 +1,12 @@
+{
+  "name": "imtidad-linux-explorer-pilot",
+  "displayName": "Imtidad Linux Explorer Pilot",
+  "description": "Read-only isolated-name view for local Linux workspaces; not a replacement for the native Explorer.",
+  "version": "0.0.1",
+  "publisher": "imtidad-local-pilot",
+  "license": "Apache-2.0",
+  "engines": {"vscode": "^1.85.0"},
+  "main": "./extension.js",
+  "activationEvents": ["onView:imtidadLinuxPilot"],
+  "contributes": {"views": {"explorer": [{"id": "imtidadLinuxPilot", "name": "امتداد | Imtidad"}]}, "commands": [{"command": "imtidadLinuxPilot.refresh", "title": "Imtidad: Refresh Pilot View"}], "menus": {"view/title": [{"command": "imtidadLinuxPilot.refresh", "when": "view == imtidadLinuxPilot", "group": "navigation"}]}}
+}
