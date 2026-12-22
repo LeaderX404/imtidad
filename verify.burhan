@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# يقرأ مصفوفة حالات JSON من سطر واحد؛ لا يستخدم شبكة أو سجل امتدادات.
+استورد "reference/imtidad.burhan"
+استورد "برهان/جيسون"
+
+اجعل وثيقة = اقرأ_JSON(اقرأ())
+إن ليس وثيقة["نجاح"]
+    ارفض("invalid conformance JSON")
+نهاية
+اجعل نجحت = 0
+لكل حالة في وثيقة["قيمة"]
+    اجعل نتيجة = حلل_امتداد(حالة["filename"])
+    لكل مفتاح في ["status"، "stem"، "raw_suffix"، "canonical_suffix"، "separator_scalar_index"، "reason"]
+        إن نتيجة[مفتاح] != حالة["expected"][مفتاح]
+            ارفض("Mismatch: " + حالة["id"] + " / " + مفتاح)
+        نهاية
+    نهاية
+    اجعل عرض = اعزل_امتداد_للعرض(حالة["filename"])
+    إن نتيجة["status"] == "invalid_input"
+        إن عرض != لاشيء
+            ارفض("Unsafe display: " + حالة["id"])
+        نهاية
+    وإلا
+        إن عرض != محرف_رمز(8296) + حالة["filename"] + محرف_رمز(8297)
+            ارفض("Display changed logical name: " + حالة["id"])
+        نهاية
+        إن حلل_امتداد(عرض)["status"] != "invalid_input"
+            ارفض("Display accepted for storage: " + حالة["id"])
+        نهاية
+    نهاية
+    اجعل نجحت = نجحت + 1
+نهاية
+إن نجحت != 100
+    ارفض("Expected exactly 100 vectors")
+نهاية
+اطبع("PASS: 100 parsing and display-isolation vectors")
