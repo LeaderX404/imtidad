@@ -18,7 +18,7 @@ python3 tests/terminal_storage.py evidence
 The actual GUI drill is separate: in a disposable Linux desktop with Nautilus 4.x Python extension loader, Mousepad, Xvfb, Openbox, xdotool, xclip, AT-SPI and a session bus:
 ```
 mkdir -p evidence
-dbus-run-session -- xvfb-run -a -s '-screen 0 1280x800x24' bash tests/gui-session.sh evidence
+bash tests/gui-session.sh evidence
 ```
 The drill asserts the provider column is visible via accessibility, double-click opens the exact fixture in Mousepad, and F2 rename preserves Arabic suffix and original contents. It saves screenshots; do not count a screenshot as reviewed unless examined. A failed/unavailable GUI is an explicit failure, not a pass inferred from logical tests.
 
@@ -34,3 +34,6 @@ The drill asserts the provider column is visible via accessibility, double-click
 - https://gnome.pages.gitlab.gnome.org/nautilus-python/class-nautilus-python-info-provider.html
 - https://specifications.freedesktop.org/shared-mime-info/latest/
 - https://code.visualstudio.com/api/extension-guides/tree-view
+
+## GUI attempt 1
+The first free Ubuntu 24.04 run (51102409697) installed Nautilus 46.4 and Mousepad 0.6.1 but failed at accessibility lookup of the display-only column, with no open/rename measured. The retry initializes the disposable profile before D-Bus and logs provider events and the synthetic accessibility tree.

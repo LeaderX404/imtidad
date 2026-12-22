@@ -4,10 +4,17 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=$(realpath "$1"); mkdir -p "$out"
-profile=$(mktemp -d); trap 'rm -rf -- "$profile"' EXIT
-export HOME="$profile/home" XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache" XDG_STATE_HOME="$profile/state" XDG_RUNTIME_DIR="$profile/runtime"
-export LC_ALL=C.UTF-8 GTK_A11Y=always NO_AT_BRIDGE=0 GTK_USE_PORTAL=0 GDK_BACKEND=x11
-mkdir -p -m 700 "$HOME" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_RUNTIME_DIR" "$profile/files"
+if [[ "${IMTIDAD_GUI_ISOLATED:-}" != 1 ]]; then
+  profile=$(mktemp -d); trap 'rm -rf -- "$profile"' EXIT
+  export IMTIDAD_GUI_ISOLATED=1 IMTIDAD_GUI_PROFILE="$profile"
+  export HOME="$profile/home" XDG_DATA_HOME="$profile/home/.local/share" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache" XDG_STATE_HOME="$profile/state" XDG_RUNTIME_DIR="$profile/runtime"
+  export LC_ALL=C.UTF-8 GTK_A11Y=always NO_AT_BRIDGE=0 GTK_USE_PORTAL=0 GDK_BACKEND=x11 GSETTINGS_BACKEND=keyfile IMTIDAD_PILOT_TRACE=1 NAUTILUS_PYTHON_DEBUG=misc
+  mkdir -p -m 700 "$HOME" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_RUNTIME_DIR" "$profile/files"
+  dbus-run-session -- xvfb-run -a -s '-screen 0 1280x800x24' bash "$0" "$out"
+  exit $?
+fi
+profile="$IMTIDAD_GUI_PROFILE"
+dbus-update-activation-environment DISPLAY XAUTHORITY HOME XDG_DATA_HOME XDG_CONFIG_HOME XDG_CACHE_HOME XDG_RUNTIME_DIR GSETTINGS_BACKEND
 mkdir -p "$XDG_DATA_HOME/nautilus-python/extensions" "$XDG_DATA_HOME/mime/packages"
 cp "$root/nautilus/"*.py "$XDG_DATA_HOME/nautilus-python/extensions/"
 cp "$root/fixtures/mime-pilot.xml" "$XDG_DATA_HOME/mime/packages/imtidad-test-only.xml"
@@ -19,5 +26,13 @@ gsettings set org.gnome.nautilus.list-view default-visible-columns "['name', 'Im
 gsettings set org.gnome.nautilus.list-view default-column-order "['name', 'Imtidad::display_name', 'type']"
 openbox > "$out/openbox.log" 2>&1 &
 sleep 2
-nautilus --version; mousepad --version; gio version
+dpkg-query -W nautilus python3-nautilus mousepad libglib2.0-0t64 || true
+gsettings get org.gnome.nautilus.list-view default-visible-columns
+set +e
 /usr/bin/python3 "$root/tests/nautilus_gui.py" "$profile/files" "$out" 2> "$out/gui-stderr.log"
+
+status=$?
+# Only a synthetic fixture session is present; emit targeted diagnostics for failure analysis.
+grep -E "IMTIDAD_PILOT|Traceback|ImportError|ModuleNotFoundError|TypeError|ERROR|NautilusPython" "$out/gui-stderr.log" | tail -60 || true
+if [[ -f "$out/accessibility.txt" ]]; then head -100 "$out/accessibility.txt"; fi
+exit "$status"

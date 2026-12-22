@@ -36,7 +36,7 @@ def names(n):
     return result
 
 def apps(needle):
-    return [a for a in pyatspi.Registry.getDesktop(0) if a and needle in a.name.lower()]
+    return [a for a in pyatspi.Registry.getDesktop(0) if a and (needle in a.name.lower() or (needle=='nautilus' and a.name.lower()=='files'))]
 def locate(app,expected):
     for a in apps(app):
         for n in walk(a):
@@ -50,7 +50,7 @@ def snap(filename):subprocess.run(['import','-window','root',str(out/filename)],
 
 def record_tree():
     with (out/'accessibility.txt').open('w') as f:
-        for a in apps('nautilus')+apps('mousepad'):
+        for a in pyatspi.Registry.getDesktop(0):
             for n in walk(a):
                 try:f.write(f'{n.getRoleName()} {names(n)!r}\n')
                 except Exception:pass
@@ -66,7 +66,8 @@ try:
     (files/raw).write_text(content)
     # The plugin column must be accessible with the exact inserted controls. Original name remains distinct.
     subprocess.Popen(['nautilus','--new-window',str(files)])
-    col=wait(lambda:locate('nautilus',display_basename(raw)), 'display-only Imtidad column')
+    report['nautilus_window_observed']=bool(wait(lambda:apps('nautilus'),'Nautilus accessibility application',timeout=30))
+    col=wait(lambda:locate('nautilus',display_basename(raw)), 'display-only Imtidad column',timeout=35)
     original=wait(lambda:locate('nautilus',raw),'original filename cell')
     report['column_accessible_exact']=True;report['column_role']=col[2];report['native_name_role']=original[2]
     record_tree();snap('nautilus-before.png')
