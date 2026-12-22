@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LeaderX404/imtidad/blob/main/registry/schema.json",
+  "title": "IMTIDAD-0001 signed registry v1 release profile",
+  "description": "Structural release schema. OpenPGP, exact SHA-256, Unicode 17 canonical membership, uniqueness across keys and aliases, since <= sequence and IANA source equality require the verifier; JSON Schema alone does not prove authenticity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec", "unicode", "sequence", "entries"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "spec": {"const": "IMTIDAD-0001"},
+    "unicode": {"const": "17.0.0"},
+    "sequence": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+    "entries": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 10000,
+      "items": {"$ref": "#/$defs/entry"}
+    }
+  },
+  "$defs": {
+    "extension": {"type": "string", "minLength": 1, "maxLength": 32},
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extension", "latin", "mime", "mime_status", "source", "since", "aliases"],
+      "properties": {
+        "extension": {"$ref": "#/$defs/extension"},
+        "latin": {"type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-z][a-z0-9_-]*$"},
+        "mime": {"type": "string", "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$"},
+        "mime_status": {"const": "registered"},
+        "source": {"type": "string", "minLength": 1, "maxLength": 512, "pattern": "^https://www\\.iana\\.org/assignments/media-types/"},
+        "since": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "aliases": {"type": "array", "maxItems": 32, "uniqueItems": true, "items": {"$ref": "#/$defs/extension"}}
+      }
+    }
+  }
+}
