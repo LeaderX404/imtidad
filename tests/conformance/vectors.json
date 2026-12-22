@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "IMT-001",
+    "filename": "ملف.نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-002",
+    "filename": "archive.قديم.نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "archive.قديم",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 12,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-003",
+    "filename": "ملف.نص2",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نص2",
+      "canonical_suffix": "نص2",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-004",
+    "filename": "ملف.نص_١",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نص_١",
+      "canonical_suffix": "نص_١",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-005",
+    "filename": "ملف.نص-1",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نص-1",
+      "canonical_suffix": "نص-1",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-006",
+    "filename": "ص.مستند",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "مستند",
+      "canonical_suffix": "مستند",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-007",
+    "filename": "ص.صورة",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "صورة",
+      "canonical_suffix": "صورة",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-008",
+    "filename": "ص.جدول",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "جدول",
+      "canonical_suffix": "جدول",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-009",
+    "filename": "ص.عرض",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "عرض",
+      "canonical_suffix": "عرض",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-010",
+    "filename": "ص.صوت",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "صوت",
+      "canonical_suffix": "صوت",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-011",
+    "filename": "ص.فيديو",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "فيديو",
+      "canonical_suffix": "فيديو",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-012",
+    "filename": "ص.أرشيف",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "أرشيف",
+      "canonical_suffix": "أرشيف",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-013",
+    "filename": "ص.شيفرة",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "شيفرة",
+      "canonical_suffix": "شيفرة",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-014",
+    "filename": "ص.نمط",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "نمط",
+      "canonical_suffix": "نمط",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-015",
+    "filename": "ص.فقرة",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "فقرة",
+      "canonical_suffix": "فقرة",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-016",
+    "filename": "ص.ترجمة",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ص",
+      "raw_suffix": "ترجمة",
+      "canonical_suffix": "ترجمة",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-017",
+    "filename": "readme.نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "readme",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 6,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-018",
+    "filename": "😀.نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "😀",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-019",
+    "filename": ".مخفي.نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": ".مخفي",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 5,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-020",
+    "filename": "ملف..نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف.",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 4,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-021",
+    "filename": "ملف.نص۹",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نص۹",
+      "canonical_suffix": "نص۹",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-022",
+    "filename": "ملف.نص٩",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نص٩",
+      "canonical_suffix": "نص٩",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-023",
+    "filename": "ملف.ن_-",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ن_-",
+      "canonical_suffix": "ن_-",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-024",
+    "filename": "ملف.نننننننننننننننننننننننننننننننن",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "نننننننننننننننننننننننننننننننن",
+      "canonical_suffix": "نننننننننننننننننننننننننننننننن",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-025",
+    "filename": "ملف.ن",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ن",
+      "canonical_suffix": "ن",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-026",
+    "filename": "ملف.آ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "آ",
+      "canonical_suffix": "آ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-027",
+    "filename": "ملف.أ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "أ",
+      "canonical_suffix": "أ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-028",
+    "filename": "ملف.ؤ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ؤ",
+      "canonical_suffix": "ؤ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-029",
+    "filename": "ملف.إ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "إ",
+      "canonical_suffix": "إ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-030",
+    "filename": "ملف.ئ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ئ",
+      "canonical_suffix": "ئ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-031",
+    "filename": "ملف.ۀ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ۀ",
+      "canonical_suffix": "ۀ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-032",
+    "filename": "ملف.ۂ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ۂ",
+      "canonical_suffix": "ۂ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-033",
+    "filename": "ملف.ۓ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "ۓ",
+      "canonical_suffix": "ۓ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-034",
+    "filename": "ملف.أبإ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "ملف",
+      "raw_suffix": "أبإ",
+      "canonical_suffix": "أبإ",
+      "separator_scalar_index": 3,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-035",
+    "filename": "م.پ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "م",
+      "raw_suffix": "پ",
+      "canonical_suffix": "پ",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-036",
+    "filename": "م.𐻂",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "م",
+      "raw_suffix": "𐻂",
+      "canonical_suffix": "𐻂",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-037",
+    "filename": "م.ﹳ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "م",
+      "raw_suffix": "ﹳ",
+      "canonical_suffix": "ﹳ",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-038",
+    "filename": "أ.نص",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "أ",
+      "raw_suffix": "نص",
+      "canonical_suffix": "نص",
+      "separator_scalar_index": 2,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-039",
+    "filename": "م.نص__--",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "م",
+      "raw_suffix": "نص__--",
+      "canonical_suffix": "نص__--",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-040",
+    "filename": "م.أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ",
+    "expected": {
+      "status": "arabic_valid",
+      "stem": "م",
+      "raw_suffix": "أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ",
+      "canonical_suffix": "أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ",
+      "separator_scalar_index": 1,
+      "reason": "profile_match"
+    }
+  },
+  {
+    "id": "IMT-041",
+    "filename": "ملف.txt",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "txt",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-042",
+    "filename": "ملف.نص.txt",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف.نص",
+      "raw_suffix": "txt",
+      "canonical_suffix": null,
+      "separator_scalar_index": 6,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-043",
+    "filename": "ملف.١نص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "١نص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-044",
+    "filename": "ملف.1نص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "1نص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-045",
+    "filename": "ملف.نصabc",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نصabc",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-046",
+    "filename": "ملف.نَص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نَص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-047",
+    "filename": "ملف.ﻻ",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "ﻻ",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-048",
+    "filename": "ملف.نـص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نـص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-049",
+    "filename": "ملف._نص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "_نص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-050",
+    "filename": "ملف.-نص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "-نص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-051",
+    "filename": "ملف.نص\u200d",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص\u200d",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-052",
+    "filename": "ملف.نص\u200c",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص\u200c",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-053",
+    "filename": "ملف.نص\u034f",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص\u034f",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-054",
+    "filename": "ملف.نص٫",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص٫",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-055",
+    "filename": "ملف.نص۔",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص۔",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-056",
+    "filename": "ملف.نص．",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص．",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-057",
+    "filename": "ملف.نص ",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص ",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-058",
+    "filename": "ملف.نص ",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص ",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-059",
+    "filename": "ملف.نص😀",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص😀",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-060",
+    "filename": "ملف.نص́",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص́",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-061",
+    "filename": "ملف.ننننننننننننننننننننننننننننننننن",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "ننننننننننننننننننننننننننننننننن",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-062",
+    "filename": "ملف.أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-063",
+    "filename": "ملف.أٔ",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "أٔ",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-064",
+    "filename": "ملف.نص²",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "نص²",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-065",
+    "filename": "ملف.נص",
+    "expected": {
+      "status": "outside_profile",
+      "stem": "ملف",
+      "raw_suffix": "נص",
+      "canonical_suffix": null,
+      "separator_scalar_index": 3,
+      "reason": "suffix_outside_profile"
+    }
+  },
+  {
+    "id": "IMT-066",
+    "filename": "ملف",
+    "expected": {
+      "status": "no_extension",
+      "stem": "ملف",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-067",
+    "filename": "ملف.",
+    "expected": {
+      "status": "no_extension",
+      "stem": "ملف.",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-068",
+    "filename": ".نص",
+    "expected": {
+      "status": "no_extension",
+      "stem": ".نص",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-069",
+    "filename": "ملف۔نص",
+    "expected": {
+      "status": "no_extension",
+      "stem": "ملف۔نص",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-070",
+    "filename": "ملف．نص",
+    "expected": {
+      "status": "no_extension",
+      "stem": "ملف．نص",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-071",
+    "filename": "ملف｡نص",
+    "expected": {
+      "status": "no_extension",
+      "stem": "ملف｡نص",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-072",
+    "filename": "",
+    "expected": {
+      "status": "no_extension",
+      "stem": "",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-073",
+    "filename": ".",
+    "expected": {
+      "status": "no_extension",
+      "stem": ".",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-074",
+    "filename": "..",
+    "expected": {
+      "status": "no_extension",
+      "stem": "..",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-075",
+    "filename": "...",
+    "expected": {
+      "status": "no_extension",
+      "stem": "...",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-076",
+    "filename": "...ملف.",
+    "expected": {
+      "status": "no_extension",
+      "stem": "...ملف.",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-077",
+    "filename": "مَلَف",
+    "expected": {
+      "status": "no_extension",
+      "stem": "مَلَف",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-078",
+    "filename": "😀",
+    "expected": {
+      "status": "no_extension",
+      "stem": "😀",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-079",
+    "filename": ".txt",
+    "expected": {
+      "status": "no_extension",
+      "stem": ".txt",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-080",
+    "filename": "نص․txt",
+    "expected": {
+      "status": "no_extension",
+      "stem": "نص․txt",
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "no_eligible_dot"
+    }
+  },
+  {
+    "id": "IMT-081",
+    "filename": "dir/ملف.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-082",
+    "filename": "dir\\ملف.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-083",
+    "filename": "ملف\u0000.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-084",
+    "filename": "ملف\u0001.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-085",
+    "filename": "ملف\t.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-086",
+    "filename": "ملف\n.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-087",
+    "filename": "ملف\r.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-088",
+    "filename": "ملف\u007f.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-089",
+    "filename": "ملف\u0085.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-090",
+    "filename": "ملف\u061c.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-091",
+    "filename": "ملف\u200e.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-092",
+    "filename": "ملف\u200f.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-093",
+    "filename": "ملف\u2028.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-094",
+    "filename": "ملف\u2029.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-095",
+    "filename": "ملف\u202a.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-096",
+    "filename": "ملف\u202e.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-097",
+    "filename": "ملف\u2066.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-098",
+    "filename": "ملف\u2067.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-099",
+    "filename": "ملف\u2068.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  },
+  {
+    "id": "IMT-100",
+    "filename": "ملف\u2069.نص",
+    "expected": {
+      "status": "invalid_input",
+      "stem": null,
+      "raw_suffix": null,
+      "canonical_suffix": null,
+      "separator_scalar_index": null,
+      "reason": "forbidden_scalar"
+    }
+  }
+]
