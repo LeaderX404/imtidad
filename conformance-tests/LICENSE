@@ -1,0 +1,3 @@
+Code and test runner/adapters: Apache-2.0 (licenses/Apache-2.0.txt).
+Specification-derived test vectors, documentation and test-only examples: CC-BY-4.0 (licenses/CC-BY-4.0.txt), attribution Imtidad (IMTIDAD-0001), modified for the independent suite.
+No production registry is included. No new trust root, private key, or signature is provided.

@@ -1,0 +1,12 @@
+# TEST-ONLY lookup inputs from SPEC §7; NOT registry data or a trust anchor.
+نص	text/plain
+مستند	application/vnd.openxmlformats-officedocument.wordprocessingml.document
+صورة	image/png
+جدول	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+عرض	application/vnd.openxmlformats-officedocument.presentationml.presentation
+صوت	audio/mpeg
+فيديو	video/mp4
+أرشيف	application/zip
+شيفرة	text/javascript
+نمط	text/css
+فقرة	text/markdown

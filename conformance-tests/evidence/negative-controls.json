@@ -1,0 +1,50 @@
+[
+  {
+    "mutation": "drop",
+    "detected": true,
+    "exit": 2,
+    "failed": null,
+    "fatal": "response count 119 != 120"
+  },
+  {
+    "mutation": "blind_parse",
+    "detected": true,
+    "exit": 1,
+    "failed": 120,
+    "fatal": null
+  },
+  {
+    "mutation": "strip_display",
+    "detected": true,
+    "exit": 1,
+    "failed": 92,
+    "fatal": null
+  },
+  {
+    "mutation": "no_mime",
+    "detected": true,
+    "exit": 1,
+    "failed": 17,
+    "fatal": null
+  },
+  {
+    "mutation": "no_nfc",
+    "detected": true,
+    "exit": 1,
+    "failed": 14,
+    "fatal": null
+  },
+  {
+    "mutation": "wrong_split",
+    "detected": true,
+    "exit": 1,
+    "failed": 45,
+    "fatal": null
+  },
+  {
+    "mutation": "case_tamper",
+    "detected": true,
+    "exit": 2,
+    "fatal": "case hash changed: 001-basic-arabic.json"
+  }
+]

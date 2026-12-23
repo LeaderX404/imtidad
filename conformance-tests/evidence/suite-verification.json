@@ -1,0 +1,9 @@
+{
+  "legacy_inputs_and_fields_matched": 100,
+  "case_schema_validation": "PASS",
+  "schema": "Draft 2020-12",
+  "python_clone_physical_lines": 50,
+  "rust_compiled": false,
+  "source_commit": "d551ba415304ff75bbabc0deae06a88f5bd4eae3979cc0bf75832f0e2dd79144",
+  "manifest_sha256": "7659e3230e3caef5e44f903f558e0003c1e48ece71dece43d3453a15a9fff43c"
+}
