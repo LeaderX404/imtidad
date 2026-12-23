@@ -1,0 +1,51 @@
+{
+  "before": {
+    "ملف.نص": "application/octet-stream",
+    "file.نص": "application/octet-stream",
+    "a.قديم.نص": "application/octet-stream",
+    ".نص": "application/octet-stream",
+    "ملف.نص.txt": "text/plain",
+    "ملف.نصabc": "application/octet-stream",
+    "ملف.نص.exe": "application/x-msdownload",
+    "ملف.": "application/octet-stream",
+    "file.txt": "text/plain"
+  },
+  "simple_glob": {
+    "ملف.نص": "application/octet-stream",
+    "file.نص": "application/octet-stream",
+    "a.قديم.نص": "application/octet-stream",
+    ".نص": "application/octet-stream",
+    "ملف.نص.txt": "text/plain",
+    "ملف.نصabc": "application/octet-stream",
+    "ملف.نص.exe": "application/x-msdownload",
+    "ملف.": "application/octet-stream",
+    "file.txt": "text/plain"
+  },
+  "after": {
+    "ملف.نص": "text/plain",
+    "file.نص": "text/plain",
+    "a.قديم.نص": "text/plain",
+    ".نص": "application/octet-stream",
+    "ملف.نص.txt": "text/plain",
+    "ملف.نصabc": "application/octet-stream",
+    "ملف.نص.exe": "application/x-msdownload",
+    "ملف.": "application/octet-stream",
+    "file.txt": "text/plain"
+  },
+  "glob_entry": [
+    "50:text/plain:?*.نص:cs",
+    "50:text/plain:?*.نص"
+  ],
+  "default_app": "org.xfce.mousepad.desktop",
+  "before_bytes": "d985d984d9812ed986d8b5",
+  "file_info": [
+    "  standard::content-type: text/plain",
+    "  standard::fast-content-type: text/plain"
+  ],
+  "after_bytes": "d988d8abd98ad982d8a92ed986d8b5",
+  "stored_name": "وثيقة.نص",
+  "content_sha256": "22963c826f8fc1b6a7cffeba9f7c293c79074e467516aed4303aa419aeaa8adb",
+  "collision_refused": true,
+  "scope": "GIO and shared-mime-info in isolated profile. No GUI double click or GUI rename; no installed production registry.",
+  "after_removal": "application/octet-stream"
+}

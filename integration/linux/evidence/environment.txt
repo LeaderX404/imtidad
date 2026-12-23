@@ -1,0 +1,2 @@
+Debian GNU/Linux 13.7; Thunar 4.20.2; Mousepad 0.6.3; GIO/GLib 2.84.4; shared-mime-info 2.4; Pango 1.56.3.
+Xorg dummy server could not establish local listening sockets; AF_UNIX bind returned EPERM. No desktop GUI tested in this host. Neither native manager nor editor is counted as passing.

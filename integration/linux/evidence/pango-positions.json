@@ -1,0 +1,145 @@
+{
+  "engine": "Pango 1.56.3",
+  "font": "Noto Sans Arabic",
+  "scope": "offscreen actual glyph positioning; not desktop application screenshot",
+  "passed": 8,
+  "total": 8,
+  "cases": [
+    {
+      "filename": "ملف.نص",
+      "context": "LTR",
+      "stem_centers": [
+        132.0,
+        116.5,
+        90.5
+      ],
+      "dot_center": 65.0,
+      "suffix_centers": [
+        55.0,
+        25.0
+      ],
+      "pass": true
+    },
+    {
+      "filename": "ملف.نص",
+      "context": "RTL",
+      "stem_centers": [
+        132.0,
+        116.5,
+        90.5
+      ],
+      "dot_center": 65.0,
+      "suffix_centers": [
+        55.0,
+        25.0
+      ],
+      "pass": true
+    },
+    {
+      "filename": "report.نص",
+      "context": "LTR",
+      "stem_centers": [
+        7.5,
+        25.5,
+        47.5,
+        70.5,
+        89.5,
+        103.5
+      ],
+      "dot_center": 115.0,
+      "suffix_centers": [
+        175.0,
+        145.0
+      ],
+      "pass": true
+    },
+    {
+      "filename": "report.نص",
+      "context": "RTL",
+      "stem_centers": [
+        7.5,
+        25.5,
+        47.5,
+        70.5,
+        89.5,
+        103.5
+      ],
+      "dot_center": 115.0,
+      "suffix_centers": [
+        175.0,
+        145.0
+      ],
+      "pass": true
+    },
+    {
+      "filename": "ملف.txt",
+      "context": "LTR",
+      "stem_centers": [
+        118.0,
+        102.5,
+        76.5
+      ],
+      "dot_center": 51.0,
+      "suffix_centers": [
+        6.5,
+        23.0,
+        39.5
+      ],
+      "pass": true
+    },
+    {
+      "filename": "ملف.txt",
+      "context": "RTL",
+      "stem_centers": [
+        118.0,
+        102.5,
+        76.5
+      ],
+      "dot_center": 51.0,
+      "suffix_centers": [
+        6.5,
+        23.0,
+        39.5
+      ],
+      "pass": true
+    },
+    {
+      "filename": "ملف.نص.exe",
+      "context": "LTR",
+      "stem_centers": [
+        202.0,
+        186.5,
+        160.5,
+        135.0,
+        125.0,
+        95.0
+      ],
+      "dot_center": 65.0,
+      "suffix_centers": [
+        10.0,
+        29.5,
+        49.5
+      ],
+      "pass": true
+    },
+    {
+      "filename": "ملف.نص.exe",
+      "context": "RTL",
+      "stem_centers": [
+        202.0,
+        186.5,
+        160.5,
+        135.0,
+        125.0,
+        95.0
+      ],
+      "dot_center": 65.0,
+      "suffix_centers": [
+        10.0,
+        29.5,
+        49.5
+      ],
+      "pass": true
+    }
+  ]
+}

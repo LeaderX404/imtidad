@@ -1,0 +1,8 @@
+{
+  "pipe_json_exact": true,
+  "tty_display_isolated": true,
+  "raw_controls_escaped": true,
+  "filesystem_bytes_unchanged": true,
+  "file_count": 5,
+  "scope": "PTY output only; terminal emulator visual layout NOT measured"
+}
